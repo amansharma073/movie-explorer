@@ -1,0 +1,47 @@
+.trending{
+    width:90%;
+    max-width:1400px;
+    margin:60px auto;
+}
+
+.trending h2{
+    color:white;
+    margin-bottom:30px;
+    font-size:32px;
+}
+
+.movie-grid{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+}
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.section-title i {
+    font-size: 28px;
+}
+
+/* Individual icon colors */
+
+.trending-icon {
+    color: #ff6b35;
+}
+
+.popular-icon {
+    color: #facc15;
+}
+
+.top-rated-icon {
+    color: #f59e0b;
+}
+
+.upcoming-icon {
+    color: #60a5fa;
+}

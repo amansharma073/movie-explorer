@@ -1,0 +1,17 @@
+.search-page {
+    width: 90%;
+    max-width: 1400px;
+    margin: 50px auto;
+}
+
+.search-title {
+    color: white;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.movie-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
