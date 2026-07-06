@@ -1,12 +1,15 @@
-import { useParams } from "react-router-dom";
+import { useParams,useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getMovieDetails } from "../services/api";
+
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "./MovieDetails.css";
+import Loading from "../components/Loading";
 
 function MovieDetails() {
     const [movie, setMovie] = useState(null);
+    const navigate = useNavigate();
     const { id } = useParams();
 
     useEffect(() => {
@@ -25,7 +28,7 @@ function MovieDetails() {
     return (
         <>
             <Navbar />
-            <h1>Loading...</h1>
+              <Loading />
         </>
     );
 }
@@ -34,10 +37,13 @@ function MovieDetails() {
     return (
         <>
             <Navbar />
+            <div className="movie-details-page"
+            
+            >
 
-            <div className="movie-details-page">
-
-                <button className="back-btn">
+                <button className="back-btn"
+                onClick={() => navigate(-1)}
+                >
                     <i className="fa-solid fa-arrow-left"></i> Back
                 </button>
 

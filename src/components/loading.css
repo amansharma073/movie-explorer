@@ -1,0 +1,11 @@
+.loading-container{
+    height:30vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.loading-container img{
+    width:70px;
+    height:70px;
+}
