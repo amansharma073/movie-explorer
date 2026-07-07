@@ -6,7 +6,7 @@ function Footer() {
       <div className="footer-container">
 
         <div className="footer-logo">
-          <h2><i class="fa-solid fa-film"></i> MovieDB</h2>
+          <h2><i className="fa-solid fa-film"></i> MovieDB</h2>
           <p>Your one-stop destination for discovering movies.</p>
         </div>
 

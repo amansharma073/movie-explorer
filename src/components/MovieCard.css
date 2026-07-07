@@ -51,3 +51,23 @@
 .fa-star{
     color: #facc15;
 }
+.remove-btn{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    background:#ef4444;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.remove-btn:hover{
+    background:#dc2626;
+}
+
+.remove-btn i{
+    margin-right:8px;
+}

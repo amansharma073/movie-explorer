@@ -62,3 +62,25 @@ export async function getMovieDetails(id){
     const data=await response.json();
     return data;
 }
+export async function getSimilarMovies(id){
+    const response=await fetch(`${BASE_URL}/movie/${id}/similar`,{
+        headers:{
+            Authorization:`Bearer ${TOKEN}`,
+            "Content-Type":"application/json",
+        },
+    })
+    const data=await response.json();
+    return data.results;
+    
+}
+export async function getMoviesCredits(id){
+    const response=await fetch(`${BASE_URL}/movie/${id}/credits`,{
+        headers:{
+            Authorization:`Bearer ${TOKEN}`,
+            "Content-Type":"application/json",
+        },
+    })
+    const data=await response.json();
+    return data.cast;
+    
+}

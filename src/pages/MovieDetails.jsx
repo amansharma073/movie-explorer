@@ -1,16 +1,45 @@
-import { useParams,useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { getMovieDetails } from "../services/api";
+import { getMovieDetails, getSimilarMovies } from "../services/api";
+import toast from "react-hot-toast";
+import MovieCard from "../components/MovieCard";
 
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "./MovieDetails.css";
 import Loading from "../components/Loading";
 
+
 function MovieDetails() {
     const [movie, setMovie] = useState(null);
+    const [similarMovies, setSimilarMovies] = useState([]);
+
     const navigate = useNavigate();
     const { id } = useParams();
+    function addToFavorites() {
+        const storedFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
+        const alreadyExists = storedFavorites.some(
+            (favorite) => favorite.id === movie.id
+        );
+        if (alreadyExists) {
+            toast("Already in Favorites!");
+            return;
+        }
+
+        const updatedFavorites = [
+            movie,
+            ...storedFavorites
+
+        ];
+        localStorage.setItem(
+            "favorites",
+            JSON.stringify(updatedFavorites)
+        );
+        toast.success("Added to Favorites!");
+
+    }
+
+
 
     useEffect(() => {
         async function loadMovies() {
@@ -18,31 +47,33 @@ function MovieDetails() {
             const movieData = await getMovieDetails(id);
             setMovie(movieData);
 
+            const similarMoviesData = await getSimilarMovies(id);
+            setSimilarMovies(similarMoviesData);
         }
         loadMovies();
     }, [id])
 
-   
+
 
     if (!movie) {
-    return (
-        <>
-            <Navbar />
-              <Loading />
-        </>
-    );
-}
- const hours = Math.floor(movie.runtime / 60);
+        return (
+            <>
+                <Navbar />
+                <Loading />
+            </>
+        );
+    }
+    const hours = Math.floor(movie.runtime / 60);
     const minutes = movie.runtime % 60;
     return (
         <>
             <Navbar />
             <div className="movie-details-page"
-            
+
             >
 
                 <button className="back-btn"
-                onClick={() => navigate(-1)}
+                    onClick={() => navigate(-1)}
                 >
                     <i className="fa-solid fa-arrow-left"></i> Back
                 </button>
@@ -97,16 +128,36 @@ function MovieDetails() {
                             {movie.overview}
                         </p>
 
-                        <button className="favorite-btn">
+                        <button className="favorite-btn"
+                            onClick={addToFavorites}
+                        >
                             <i className="fa-solid fa-heart"></i>
                             Add to Favorites
                         </button>
 
+
                     </div>
 
+
+                </div>
+                <h2 className="similar-title" >🎬 Similar Movies</h2>
+
+                <div className="movie-grid">
+                    {similarMovies.length == 0 ? (
+                        <p>No movies found</p>
+                    )
+                        : similarMovies.slice(0, 5).map((movie) => (
+                            <MovieCard
+                                key={movie.id}
+                                movie={movie}
+                            />
+                        ))}
                 </div>
 
+
             </div>
+
+
 
             <Footer />
         </>
