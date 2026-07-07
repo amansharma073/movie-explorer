@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { getMovieDetails, getSimilarMovies } from "../services/api";
+import { getMovieDetails, getSimilarMovies, getMoviesCredits } from "../services/api";
 import toast from "react-hot-toast";
 import MovieCard from "../components/MovieCard";
 
@@ -13,6 +13,7 @@ import Loading from "../components/Loading";
 function MovieDetails() {
     const [movie, setMovie] = useState(null);
     const [similarMovies, setSimilarMovies] = useState([]);
+    const [cast, setCast] = useState([]);
 
     const navigate = useNavigate();
     const { id } = useParams();
@@ -49,6 +50,11 @@ function MovieDetails() {
 
             const similarMoviesData = await getSimilarMovies(id);
             setSimilarMovies(similarMoviesData);
+
+            const creditsData = await getMoviesCredits(id);
+            setCast(creditsData);
+
+
         }
         loadMovies();
     }, [id])
@@ -134,6 +140,28 @@ function MovieDetails() {
                             <i className="fa-solid fa-heart"></i>
                             Add to Favorites
                         </button>
+                        <h2 className="cast-title">🎭 Cast</h2>
+
+                        <div className="cast-grid">
+                            {cast.slice(0, 5).map((actor) => (
+                                <div className="cast-card" key={actor.cast_id || actor.id}>
+
+                                    <img
+                                        src={
+                                            actor.profile_path
+                                                ? `https://image.tmdb.org/t/p/w185${actor.profile_path}`
+                                                : "/No_image_poster_(cropped).png"
+                                        }
+                                        alt={actor.name}
+                                    />
+
+                                    <h4>{actor.name}</h4>
+
+                                    <p>{actor.character}</p>
+
+                                </div>
+                            ))}
+                        </div>
 
 
                     </div>
