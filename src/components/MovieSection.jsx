@@ -9,7 +9,7 @@ function MovieSection({ title,icon, movies }) {
         </h2>
 
       <div className="movie-grid">
-        {movies.slice(0,5).map((movie)=>(
+        {movies.slice(0,6).map((movie)=>(
           <MovieCard
             key={movie.id}
             movie={movie}

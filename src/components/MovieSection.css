@@ -45,3 +45,52 @@
 .upcoming-icon {
     color: #60a5fa;
 }
+@media (max-width:1200px){
+
+    .movie-grid{
+        grid-template-columns:repeat(4,1fr);
+    }
+
+}
+@media (max-width:992px){
+
+    .movie-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .trending h2{
+        font-size:28px;
+    }
+
+}
+@media (max-width:768px){
+
+     .movie-grid{
+        justify-content:center;
+        gap:15px;
+    }
+
+    .trending{
+        margin:40px auto;
+    }
+
+    .trending h2{
+        font-size:24px;
+    }
+
+    .section-title i{
+        font-size:22px;
+    }
+
+}
+@media (max-width:480px){
+
+    .movie-grid{
+        grid-template-columns:1fr;
+    }
+
+    .trending h2{
+        font-size:22px;
+    }
+
+}

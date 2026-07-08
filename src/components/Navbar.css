@@ -82,3 +82,56 @@
     color:#facc15 !important;
     font-weight:bold;
 }
+.menu-icon{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+@media (max-width:768px){
+
+    .menu-icon{
+        display:block;
+    }
+
+    .container{
+        position:relative;
+    }
+
+   .nav-links{
+    display:none;
+    position:absolute;
+    top:80px;
+    left:0;
+    width:100%;
+    background:#111827;
+
+    flex-direction:column;
+    align-items:center;
+
+    gap:20px;
+    padding:25px 0;
+
+    z-index:999;
+}
+.nav-links li{
+    width:100%;
+    padding:12px 0;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+    .active-menu{
+        display:flex;
+    }
+
+    .search-box {
+        display:none;
+    }
+
+    .logo h2{
+        font-size:22px;
+    }
+    .logo i{
+        font-size:22px;
+    }
+}

@@ -4,11 +4,12 @@ import { useState } from "react";
 
 function Navbar() {
     const [searchQuery, setSearchQuery] = useState("");
+    const [menuOpen, setMenuOpen] = useState(false);
     const navigate = useNavigate();
     function handleSearch() {
-    // navigate...
-    navigate(`/search?q=${searchQuery}`)
-}
+        // navigate...
+        navigate(`/search?q=${searchQuery}`)
+    }
     return (
         <nav className="navbar">
             <div className="container">
@@ -16,11 +17,24 @@ function Navbar() {
                     <i className="fa-solid fa-film"></i>
                     <h2>MovieDB</h2>
                 </div>
+                <div
+                    className="menu-icon"
+                    onClick={() => setMenuOpen(!menuOpen)}
+                >
+                    <i
+                        className={
+                            menuOpen
+                                ? "fa-solid fa-xmark"
+                                : "fa-solid fa-bars"
+                        }
+                    />
+                </div>
 
-                <ul className="nav-links">
+                <ul className={menuOpen ? "nav-links active-menu" : "nav-links"}>
                     <li>
                         <NavLink
                             to="/"
+                            onClick={() => setMenuOpen(false)}
                             className={({ isActive }) =>
                                 isActive ? "active-link" : ""
                             }
@@ -30,6 +44,7 @@ function Navbar() {
                     </li>
                     <li>
                         <NavLink to="/favorites"
+                        onClick={() => setMenuOpen(false)}
                             className={({ isActive }) =>
                                 isActive ? "active-link" : ""
                             }
@@ -39,6 +54,7 @@ function Navbar() {
                     </li>
                     <li>
                         <NavLink to="/about"
+                        onClick={() => setMenuOpen(false)}
                             className={({ isActive }) =>
                                 isActive ? "active-link" : ""
                             }
