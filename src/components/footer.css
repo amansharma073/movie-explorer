@@ -71,3 +71,34 @@
 .fa-film{
     color: #60a5fa;
 }
+@media (max-width:480px){
+
+    .footer-container{
+        flex-direction:column;
+        gap:35px;
+        text-align:center;
+        align-items:center;
+    }
+
+    .footer-logo{
+        width:100%;
+    }
+
+    .footer-links{
+        align-items:center;
+    }
+
+    .footer-social .icons{
+        justify-content:center;
+    }
+}
+@media (max-width:360px){
+
+    .footer-social{
+        width:100%;
+    }
+
+    .footer-social .icons{
+        margin-top:10px;
+    }
+}

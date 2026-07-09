@@ -178,3 +178,28 @@
     transform: translateY(-8px);
     box-shadow: 0 10px 25px rgba(0,0,0,.35);
 }
+@media (max-width:480px){
+
+    .about-page{
+        width:95%;
+        margin:40px auto;
+    }
+
+    .about-hero h1{
+        font-size:40px;
+    }
+
+    .about-section h2,
+    .developer-card h2{
+        font-size:28px;
+    }
+
+    .feature-card,
+    .developer-card{
+        padding:20px;
+    }
+
+    .explore-btn{
+        width:100%;
+    }
+}

@@ -15,3 +15,46 @@
     flex-wrap: wrap;
     gap: 30px;
 }
+.no-results{
+    min-height:350px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.no-results i{
+    font-size:70px;
+    color:#facc15;
+    margin-bottom:20px;
+}
+
+.no-results h2{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.no-results p{
+    color:#9ca3af;
+    font-size:18px;
+    margin-bottom:8px;
+}
+@media (max-width:768px){
+
+    .search-title{
+        font-size:26px;
+        text-align:center;
+    }
+
+    .movie-grid{
+        justify-content:center;
+        gap:20px;
+    }
+}
+@media (max-width:480px){
+
+    .search-title{
+        font-size:22px;
+    }
+}

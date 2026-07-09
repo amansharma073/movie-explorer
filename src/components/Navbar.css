@@ -135,3 +135,11 @@
         font-size:22px;
     }
 }
+@media (max-width:1100px){
+    .search-box input{
+        width:160px;
+    }
+    .nav-links{
+        gap:25px;
+    }
+}

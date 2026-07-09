@@ -22,36 +22,45 @@ function Search() {
         loadMovies();
     }, [query])
     if (loading) {
-    return (
-        <>
-            <Navbar />
-            <Loading />
-        </>
-    );
-}
+        return (
+            <>
+                <Navbar />
+                <Loading />
+            </>
+        );
+    }
 
     return (
         <>
             <Navbar />
             <div className="search-page">
-                
-                    <h2 className="search-title">
-                        Search Results for "{query}"
-                    </h2>
 
-                    <div className="movie-grid">
-                        {movies.length == 0 ? (
-                            <p>No movies found</p>
-                        )
-                            : movies.map((movie) => (
-                                <MovieCard
-                                    key={movie.id}
-                                    movie={movie}
-                                />
-                            ))}
+                <h2 className="search-title">
+                    Search Results for "{query}"
+                </h2>
+
+                {movies.length === 0 ? (
+                    <div className="no-results">
+                        <i className="fa-solid fa-film"></i>
+                        <h2>No Movies Found</h2>
+                        <p>
+                            We couldn't find any movies matching
+                            <strong> "{query}"</strong>.
+                        </p>
+                        <p>Try searching with another keyword.</p>
                     </div>
+                ) : (
+                    <div className="movie-grid">
+                        {movies.map((movie) => (
+                            <MovieCard
+                                key={movie.id}
+                                movie={movie}
+                            />
+                        ))}
+                    </div>
+                )}
 
-                
+
             </div>
 
 
