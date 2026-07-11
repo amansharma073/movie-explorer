@@ -7,7 +7,7 @@ import MovieCard from "../components/MovieCard";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "./MovieDetails.css";
-import Loading from "../components/TempLoading";
+import Loading from "../components/Loading";
 import Error from "../components/Error";
 
 

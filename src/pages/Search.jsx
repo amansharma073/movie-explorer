@@ -5,7 +5,7 @@ import "./Search.css"
 import Navbar from "../components/Navbar";
 import MovieCard from "../components/MovieCard";
 import Footer from "../components/Footer";
-import Loading from "../components/TempLoading";
+import Loading from "../components/Loading";
 import Error from "../components/Error";
 function Search() {
     const [searchParams] = useSearchParams();

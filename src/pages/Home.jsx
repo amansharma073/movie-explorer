@@ -2,7 +2,7 @@ import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import MovieSection from "../components/MovieSection";
 import Footer from "../components/Footer";
-import Loading from "../components/TempLoading";
+import Loading from "../components/Loading";
 import Error from "../components/Error";
 import { getTrendingMovies, getPopularMovies, getTopRatedMovies, getUpcomingMovies } from "../services/api";
 import { useEffect, useState, useRef } from "react";
