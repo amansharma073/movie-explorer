@@ -17,7 +17,7 @@ function MovieDetails() {
     const [cast, setCast] = useState([]);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
-
+    const [isFavorite, setIsFavorite] = useState(false);
     const navigate = useNavigate();
     const { id } = useParams();
     function addToFavorites() {
@@ -39,6 +39,7 @@ function MovieDetails() {
             "favorites",
             JSON.stringify(updatedFavorites)
         );
+        setIsFavorite(true);
         toast.success("Added to Favorites!");
 
     }
@@ -52,6 +53,14 @@ function MovieDetails() {
                 setLoading(true);
                 const movieData = await getMovieDetails(id);
                 setMovie(movieData);
+                const storedFavorites =
+                    JSON.parse(localStorage.getItem("favorites")) || [];
+
+                const alreadyExists = storedFavorites.some(
+                    (favorite) => favorite.id === movieData.id
+                );
+
+                setIsFavorite(alreadyExists);
 
                 const similarMoviesData = await getSimilarMovies(id);
                 setSimilarMovies(similarMoviesData);
@@ -59,14 +68,14 @@ function MovieDetails() {
                 const creditsData = await getMoviesCredits(id);
                 setCast(creditsData);
                 setError("");
-            }catch(err){
+            } catch (err) {
                 console.log(err);
                 setError("Failed to load movies details.");
 
-            }finally{
+            } finally {
                 setLoading(false);
             }
-           
+
 
 
         }
@@ -83,12 +92,12 @@ function MovieDetails() {
             </>
         );
     }
-    if(error){
-        return(
+    if (error) {
+        return (
             <>
-            <Navbar/>
-            <Error message={error}/>
-            <Footer/>
+                <Navbar />
+                <Error message={error} />
+                <Footer />
             </>
         )
     }
@@ -159,9 +168,10 @@ function MovieDetails() {
 
                         <button className="favorite-btn"
                             onClick={addToFavorites}
+                            disabled={isFavorite}
                         >
                             <i className="fa-solid fa-heart"></i>
-                            Add to Favorites
+                            {isFavorite ? "Already in Favorites" : "Add to Favorites"}
                         </button>
                         <h2 className="cast-title">🎭 Cast</h2>
 

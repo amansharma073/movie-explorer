@@ -224,3 +224,12 @@
         justify-content:center;
     }
 }
+.favorite-btn:disabled{
+    background:#6b7280;
+    cursor:not-allowed;
+}
+
+.favorite-btn:disabled:hover{
+    background:#6b7280;
+    transform:none;
+}
