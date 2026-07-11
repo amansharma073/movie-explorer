@@ -1,5 +1,5 @@
 import loadingGif from "../assets/loading.gif";
-import "./Loading.css";
+import "./TempLoading.css";
 
 function Loading() {
     return (
