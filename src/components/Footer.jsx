@@ -1,4 +1,4 @@
-import "./TempFooter.css";
+import "./Footer.css";
 
 function Footer() {
   return (
