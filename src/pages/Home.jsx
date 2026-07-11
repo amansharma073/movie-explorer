@@ -2,30 +2,59 @@ import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import MovieSection from "../components/MovieSection";
 import Footer from "../components/Footer";
+import Loading from "../components/Loading";
+import Error from "../components/Error";
 import { getTrendingMovies, getPopularMovies, getTopRatedMovies, getUpcomingMovies } from "../services/api";
 import { useEffect, useState } from "react";
 
 
 
 function Home() {
-
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
     const [trendingMovies, setTrendingMovies] = useState([]);
     const [popularMovies, setPopularMovies] = useState([]);
     const [topRatedMovies, setTopRatedMovies] = useState([]);
     const [upcomingMovies, setUpcomingMovies] = useState([]);
     useEffect(() => {
         async function loadMovies() {
-            const trendingData = await getTrendingMovies();
-            setTrendingMovies(trendingData);
-            const popularData = await getPopularMovies();
-            setPopularMovies(popularData);
-            const topRatedData = await getTopRatedMovies();
-            setTopRatedMovies(topRatedData);
-            const upcomingData = await getUpcomingMovies();
-            setUpcomingMovies(upcomingData);
+            try {
+                const trendingData = await getTrendingMovies();
+                setTrendingMovies(trendingData);
+                const popularData = await getPopularMovies();
+                setPopularMovies(popularData);
+                const topRatedData = await getTopRatedMovies();
+                setTopRatedMovies(topRatedData);
+                const upcomingData = await getUpcomingMovies();
+                setUpcomingMovies(upcomingData);
+                setError("");
+            }catch(err){
+                console.error(err);
+            
+                setError("Failed to load movies.");
+            }finally{
+                setLoading(false);
+            }
         }
         loadMovies();
     }, [])
+    if(loading){
+        return(
+            <>
+            <Navbar/>
+            <Loading />
+            </>
+        )
+    }
+    if (error){
+        return(
+            <>
+            <Navbar/>
+            <Error message={error} />
+            <Footer/>
+            </>
+        )
+    }
 
     return (
         <>

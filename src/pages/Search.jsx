@@ -6,17 +6,28 @@ import Navbar from "../components/Navbar";
 import MovieCard from "../components/MovieCard";
 import Footer from "../components/Footer";
 import Loading from "../components/Loading";
+import Error from "../components/Error";
 function Search() {
     const [searchParams] = useSearchParams();
     const query = searchParams.get("q");
     const [movies, setMovies] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
     useEffect(() => {
         async function loadMovies() {
             if (!query) return;
-            setLoading(true);
-            const moviesData = await getSearchMovies(query);
-            setMovies(moviesData);
+            try {
+                setLoading(true);
+                const moviesData = await getSearchMovies(query);
+                setMovies(moviesData);
+                setError("");
+            }catch(err){
+                console.log(err);
+                setError("Failed to search movie.");
+            }finally{
+                setLoading(false);
+            }
+            
             setLoading(false);
         }
         loadMovies();
@@ -28,6 +39,14 @@ function Search() {
                 <Loading />
             </>
         );
+    } if (error) {
+        return (
+            <>
+                <Navbar />
+                <Error message={error} />
+                <Footer />
+            </>
+        )
     }
 
     return (

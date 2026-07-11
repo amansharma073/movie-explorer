@@ -8,12 +8,15 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "./MovieDetails.css";
 import Loading from "../components/Loading";
+import Error from "../components/Error";
 
 
 function MovieDetails() {
     const [movie, setMovie] = useState(null);
     const [similarMovies, setSimilarMovies] = useState([]);
     const [cast, setCast] = useState([]);
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(true);
 
     const navigate = useNavigate();
     const { id } = useParams();
@@ -45,14 +48,25 @@ function MovieDetails() {
     useEffect(() => {
         async function loadMovies() {
             if (!id) return;
-            const movieData = await getMovieDetails(id);
-            setMovie(movieData);
+            try {
+                setLoading(true);
+                const movieData = await getMovieDetails(id);
+                setMovie(movieData);
 
-            const similarMoviesData = await getSimilarMovies(id);
-            setSimilarMovies(similarMoviesData);
+                const similarMoviesData = await getSimilarMovies(id);
+                setSimilarMovies(similarMoviesData);
 
-            const creditsData = await getMoviesCredits(id);
-            setCast(creditsData);
+                const creditsData = await getMoviesCredits(id);
+                setCast(creditsData);
+                setError("");
+            }catch(err){
+                console.log(err);
+                setError("Failed to load movies details.");
+
+            }finally{
+                setLoading(false);
+            }
+           
 
 
         }
@@ -61,13 +75,22 @@ function MovieDetails() {
 
 
 
-    if (!movie) {
+    if (loading) {
         return (
             <>
                 <Navbar />
                 <Loading />
             </>
         );
+    }
+    if(error){
+        return(
+            <>
+            <Navbar/>
+            <Error message={error}/>
+            <Footer/>
+            </>
+        )
     }
     const hours = Math.floor(movie.runtime / 60);
     const minutes = movie.runtime % 60;
