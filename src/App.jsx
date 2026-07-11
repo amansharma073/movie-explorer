@@ -1,5 +1,5 @@
-import { Routes, Route } from "react-router-dom";
-
+import { Routes, Route, BrowserRouter } from "react-router-dom";
+import ScrollToTop from "./components/ScrollToTop";
 import Home from "./pages/Home";
 import Search from "./pages/Search";
 import Favorites from "./pages/Favorites";
@@ -9,6 +9,10 @@ import NotFound from "./pages/NotFound";
 
 function App() {
   return (
+    <>
+    <ScrollToTop/>
+    
+    
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/search" element={<Search />} />
@@ -17,6 +21,7 @@ function App() {
       <Route path="/movie/:id" element={<MovieDetails />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </>
   );
 }
 

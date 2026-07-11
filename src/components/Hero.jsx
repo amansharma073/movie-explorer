@@ -1,6 +1,6 @@
 import "./Hero.css";
 
-function Hero() {
+function Hero({onExplore}) {
   return (
     <section className="hero">
       <div className="hero-overlay">
@@ -13,7 +13,9 @@ function Hero() {
             Explore trending, top rated and upcoming movies all in one place.
           </p>
 
-          <button className="hero-btn">
+          <button 
+          onClick={onExplore}
+          className="hero-btn">
             Explore Movies
           </button>
 
